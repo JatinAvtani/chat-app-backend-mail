@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mail-service
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3003
+      - key: RABBITMQ_URL
+        value: amqps://rjfuevcx:gYFzK5VbL7Hc1e9gY93vBudvPLeQxL6d@collie.lmq.cloudamqp.com/rjfuevcx
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        value: jatinavtani345@gmail.com
+      - key: SMTP_PASS
+        value: wejeaxcacxatqlcq
+    healthCheckPath: /health
+    autoDeploy: true
